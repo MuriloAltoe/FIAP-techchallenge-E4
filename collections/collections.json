@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "TechChallenge Feedback API",
+    "_postman_id": "b8e2a5d9-8d5d-48da-9f42-ffb4a91d8c73",
+    "description": "Coleção de requisições para testar a API de Feedback hospedada em https://fiap-477223.rj.r.appspot.com",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar Feedback (normal)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idAluno\": \"A001\",\n  \"idAula\": \"JAVA-01\",\n  \"nota\": 5,\n  \"comentario\": \"Excelente aula!\",\n  \"urgente\": false\n}"
+        },
+        "url": {
+          "raw": "https://fiap-477223.rj.r.appspot.com/feedback",
+          "protocol": "https",
+          "host": ["fiap-477223", "rj", "r", "appspot", "com"],
+          "path": ["feedback"]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "aluno" },
+            { "key": "password", "value": "aluno123" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar Feedback (URGENTE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idAluno\": \"A002\",\n  \"idAula\": \"CLOUD-01\",\n  \"nota\": 1,\n  \"comentario\": \"Servidor caiu!\",\n  \"urgente\": true\n}"
+        },
+        "url": {
+          "raw": "https://fiap-477223.rj.r.appspot.com/feedback",
+          "protocol": "https",
+          "host": ["fiap-477223", "rj", "r", "appspot", "com"],
+          "path": ["feedback"]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "aluno" },
+            { "key": "password", "value": "aluno123" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar todos os Feedbacks",
+      "request": {
+        "method": "GET",
+        "url": "https://fiap-477223.rj.r.appspot.com/feedback",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin" },
+            { "key": "password", "value": "admin123" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Relatório - Média Geral",
+      "request": {
+        "method": "GET",
+        "url": "https://fiap-477223.rj.r.appspot.com/feedback/relatorio/media",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin" },
+            { "key": "password", "value": "admin123" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Relatório - Média por Aluno",
+      "request": {
+        "method": "GET",
+        "url": "https://fiap-477223.rj.r.appspot.com/feedback/relatorio/aluno/A001",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin" },
+            { "key": "password", "value": "admin123" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Relatório - Comentário Recorrente",
+      "request": {
+        "method": "GET",
+        "url": "https://fiap-477223.rj.r.appspot.com/feedback/relatorio/recorrente",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin" },
+            { "key": "password", "value": "admin123" }
+          ]
+        }
+      }
+    }
+  ]
+}
